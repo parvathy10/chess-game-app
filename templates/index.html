@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Chess Bot</title>
+    <link rel="stylesheet" href="/static/style.css?v=2" />
+</head>
+<body>
+    <div class="app-shell">
+        <header>
+            <h1>Chess: Human vs Bot</h1>
+            <p>Play locally on <strong>http://127.0.0.1:5000</strong></p>
+        </header>
+
+        <section class="controls">
+            <label for="human-color">Your side:</label>
+            <select id="human-color">
+                <option value="white" selected>White</option>
+                <option value="black">Black</option>
+            </select>
+            <button id="new-game">New Game</button>
+            <span id="game-status">Loading game…</span>
+        </section>
+        <div id="last-move" class="last-move">Bot move will appear here.</div>
+
+        <section class="sides">
+            <div><strong>You:</strong> <span id="player-side"></span></div>
+            <div><strong>Bot:</strong> <span id="bot-side"></span></div>
+        </section>
+
+        <section class="board-area">
+            <div id="board"></div>
+        </section>
+
+        <section class="legend">
+            <div><strong>How to play</strong></div>
+            <div>Click a square with your piece, then click a destination square.</div>
+            <div>The bot will move immediately after your move when it is its turn.</div>
+        </section>
+    </div>
+
+    <script>
+        const initialFen = "{{ initial_fen }}";
+        const initialHumanColor = "{{ initial_human_color }}";
+        const initialBotColor = "{{ initial_bot_color }}";
+        const initialTurn = "{{ initial_turn }}";
+        const initialStatus = "{{ initial_status }}";
+    </script>
+    <script src="/static/app.js?v=2"></script>
+</body>
+</html>
